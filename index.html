@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinto Electric Co | Expert Electricians in Rye, NY</title>
+    <style>
+        :root {
+            --primary-dark: #2d3436; /* Professional Charcoal */
+            --accent-amber: #fdcb6e; /* Electric Amber */
+            --bg-light: #f5f6fa;
+            --white: #ffffff;
+            --text-main: #2f3640;
+            --text-muted: #718093;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--primary-dark);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid var(--accent-amber);
+        }
+
+        .logo-container h1 {
+            font-size: 1.8rem;
+            color: var(--white);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo-container span {
+            color: var(--accent-amber);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--accent-amber);
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--accent-amber);
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 3px;
+            border: 2px solid var(--accent-amber);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent-amber);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            height: 75vh;
+            background: linear-gradient(rgba(45, 52, 54, 0.8), rgba(45, 52, 54, 0.8)), url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            color: var(--white);
+        }
+
+        .hero-content h2 {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: var(--accent-amber);
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 35px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Services Gallery --- */
+        .services {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: left;
+            border-top: 4px solid var(--accent-amber);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .service-card .content {
+            padding: 25px;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .service-card ul {
+            list-style-type: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .service-card ul li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .service-card ul li::before {
+            content: "⚡";
+            position: absolute;
+            left: 0;
+            color: var(--accent-amber);
+            font-size: 0.8rem;
+            top: 2px;
+        }
+
+        /* --- Reviews Section --- */
+        .reviews {
+            background-color: var(--primary-dark);
+            padding: 80px 5%;
+            color: var(--white);
+        }
+
+        .reviews .section-title {
+            color: var(--white);
+            text-align: center;
+        }
+
+        .rating-summary {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        .stars {
+            color: var(--accent-amber);
+            font-size: 1.5rem;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 5px;
+            border-left: 3px solid var(--accent-amber);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .review-author strong {
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .review-meta {
+            font-size: 0.85rem;
+            color: #b2bec3;
+        }
+
+        .review-text {
+            font-style: italic;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* --- Contact Section --- */
+        .contact-info {
+            padding: 80px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            background-color: var(--white);
+        }
+
+        .info-box {
+            flex: 1;
+            min-width: 300px;
+            max-width: 450px;
+            background-color: var(--bg-light);
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .info-box h3 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .info-box ul {
+            list-style: none;
+        }
+
+        .info-box ul li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #dfe6e9;
+            padding-bottom: 8px;
+            font-weight: 500;
+        }
+
+        footer {
+            background-color: var(--primary-dark);
+            text-align: center;
+            padding: 25px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            border-top: 1px solid #333;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero-content h2 {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <h1>Pinto <span>Electric Co</span></h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="tel:9149212442" class="btn">Call (914) 921-2442</a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Expert Electrical Solutions</h2>
+            <p>From complete home rewiring to commercial EV charging stations and generator installations. Reliable service in Rye, NY.</p>
+            <a href="#contact" class="btn" style="margin-top: 20px; padding: 15px 40px; font-size: 1.2rem;">Get an Estimate</a>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2 class="section-title">Comprehensive Electrical Services</h2>
+        <p class="section-subtitle">We specialize in a wide array of residential and commercial electrical work, including specialized installations.</p>
+        
+        <div class="service-grid">
+            
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Home Wiring">
+                <div class="content">
+                    <h3>Residential & Remodels</h3>
+                    <ul>
+                        <li>Home Addition & Remodel Wiring</li>
+                        <li>Panel Upgrades</li>
+                        <li>Switches, Outlets & Fixtures</li>
+                        <li>Recessed Lighting Installation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="EV Charging Station">
+                <div class="content">
+                    <h3>EV Charging Stations</h3>
+                    <ul>
+                        <li>Residential EV Charger Installation</li>
+                        <li>Commercial EV Station Setup</li>
+                        <li>Consumer or Pro-Supplied Materials</li>
+                        <li>Complete Infrastructure Upgrades</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1628188383344-93333da7e314?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Generator System">
+                <div class="content">
+                    <h3>Generator Systems</h3>
+                    <ul>
+                        <li>Fixed Generator Install & Repair</li>
+                        <li>Portable Generator Install & Repair</li>
+                        <li>Commercial Generator Services</li>
+                        <li>Lightning Protection Systems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Commercial Lighting">
+                <div class="content">
+                    <h3>Commercial Electrical</h3>
+                    <ul>
+                        <li>Exterior Building Lighting</li>
+                        <li>Commercial Panel Upgrades</li>
+                        <li>Business Remodel Installations</li>
+                        <li>Office Fixtures & Wiring</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="reviews" class="reviews">
+        <h2 class="section-title">What Our Clients Say</h2>
+        <div class="rating-summary">
+            <span class="stars">★★★★★</span> <br>
+            <strong>4.6 out of 5.0</strong> based on 10 verified reviews
+        </div>
+        
+        <div class="review-grid">
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">
+                        <strong>Sara S.</strong>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <div class="review-meta">Jan 2014 • $2,000</div>
+                </div>
+                <p class="review-text">"Ed Rojas and his men were on time, professional, and highly responsive. I use them for all of our electrical work. Yes, I recommend this pro."</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">
+                        <strong>Christine G.</strong>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <div class="review-meta">Jun 2013 • $300</div>
+                </div>
+                <p class="review-text">"The electrician from Pinto Electric came in even on a short notice. He comes when he says he will come. Yes, I recommend this pro."</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">
+                        <strong>Harold F.</strong>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <div class="review-meta">Jun 2011 • $300</div>
+                </div>
+                <p class="review-text">"They rewired our whole house before... They were able to do things that other companies said they couldn't do. They put recessed lighting in our living room... Their price was very reasonable."</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">
+                        <strong>Sarah W.</strong>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <div class="review-meta">Sep 2013 • $125</div>
+                </div>
+                <p class="review-text">"Easy to schedule an appointment and the electrician arrived when he said he would. Did the work quickly and efficiently, and called me at work to ask a few questions."</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact-info">
+        
+        <div class="info-box">
+            <h3>Contact Us</h3>
+            <br>
+            <p><strong>Phone:</strong> <a href="tel:9149212442" style="color: var(--primary-dark); font-weight: bold; text-decoration: none;">(914) 921-2442</a></p>
+            <br>
+            <p><strong>Address:</strong><br>109 Maple Ave<br>Rye, NY 10580</p>
+            <br>
+            <p><strong>Service Area:</strong><br>Rye and surrounding areas for both residential and commercial projects.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Hours of Operation</h3>
+            <br>
+            <ul>
+                <li><span>Monday</span> <span>7:30 AM – 4:00 PM</span></li>
+                <li><span>Tuesday</span> <span>7:30 AM – 4:00 PM</span></li>
+                <li><span>Wednesday</span> <span>7:30 AM – 4:00 PM</span></li>
+                <li><span>Thursday</span> <span>7:30 AM – 4:00 PM</span></li>
+                <li><span>Friday</span> <span>7:30 AM – 4:00 PM</span></li>
+                <li><span>Saturday</span> <span style="color: #d63031;">Closed</span></li>
+                <li><span>Sunday</span> <span style="color: #d63031;">Closed</span></li>
+            </ul>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Pinto Electric Co. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
